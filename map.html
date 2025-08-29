@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weather Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="mapstyle.css">
+
+  <style>
+    :root{
+      --bg:#dff0f8;
+      --card:#f5fbff;
+      --text:#0e2239;
+      --muted:#7a8aa0;
+      --radius:20px;
+      --shadow:0 12px 30px rgba(14,34,57,.12), 0 2px 6px rgba(14,34,57,.06);
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 70% -10%, #eef8ff 0%, transparent 70%),
+        radial-gradient(900px 500px at -10% 30%, #eaf6ff 0%, transparent 70%),
+        var(--bg);
+    }
+    .nav{
+      position:fixed; inset:16px 16px auto 16px; height:56px;
+      border-radius:999px; background:rgba(255,255,255,.55);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      display:flex; align-items:center; padding:0 16px; gap:16px; z-index:1000;
+    }
+    .brand{ font-weight:700; letter-spacing:.2px; }
+    .nav a{ color:var(--text); text-decoration:none; opacity:.85; font-weight:600; padding:8px 12px; border-radius:10px; }
+    .nav a:hover{ background:rgba(255,255,255,.7); }
+    .spacer{ flex:1; }
+
+    .wrap {
+      min-height: 100%;
+      display: flex;
+      justify-content: center;   
+      align-items: flex-start;   
+      padding: 120px 16px 48px; 
+    }
+ 
+    .card{
+      width:min(1100px, 94vw);
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+      border:1px solid rgba(14,34,57,.06);
+      animation:floatIn .6s ease both;
+    }
+    @keyframes floatIn{ from{ transform:translateY(8px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    .searchbar{
+      display:flex; gap:10px; margin:6px 0 16px;
+    }
+    .searchbar input{
+      flex:1; height:44px; padding:0 14px; font-size:14px;
+      background:#fff; border:1.5px solid #d9e7f2; border-radius:12px; outline:none;
+    }
+    .searchbar input:focus{ border-color:#b8d3e6; box-shadow:0 0 0 4px rgba(86,144,187,.15); }
+    .searchbar button{
+      height:44px; padding:0 16px; border-radius:12px; border:none; cursor:pointer; font-weight:600;
+      color:#fff; background:#7b8b99; box-shadow:0 4px 12px rgba(14,34,57,.12);
+    }
+    .searchbar button:hover{ background:#667786; }
+
+    .card h1{ margin:0 0 8px; font-size:28px; }
+    .subtitle{ margin:0 0 14px; color:var(--muted); font-size:14px; }
+
+    #map{ min-height:360px; border-radius:16px; overflow:hidden; }
+    @media (max-width:520px){ .nav{ inset:12px; height:50px } .card h1{ font-size:24px } }
+  </style>
+</head>
+
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="brand">WebGIS</div>
+    <a href="homepage.html">Home</a>
+    <a href="map.html">Weather Dashboard</a>
+    <a href="dev.html">About Developer</a>
+    <div class="spacer"></div>
+    <a href="#login" style="background:#fff">Login</a>
+  </nav>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-labelledby="page-title">
+      <h1 id="page-title">Weather Dashboard</h1>
+      <p class="subtitle">Cek cuaca dan visualisasinya di peta & grafik.</p>
+
+      <div class="searchbar">
+        <input type="text" id="cityInput" placeholder="Enter Your Location">
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div id="resultSection" class="result-section hidden">
+        <div class="card-map-container">
+          <div id="weatherInfo" class="weather-card hidden">
+            <div class="location">
+              <h3 id="cityName"></h3>
+            </div>
+            <div class="icon-section">
+              <img id="weatherIcon" src="" alt="weather icon" />
+              <div class="temperature" id="temperature">--°C</div>
+              <div class="description" id="description">-</div>
+            </div>
+            <div class="details">
+              <div class="detail">
+                <span id="humidity">humidity,--%</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="map"></div>
+        </div>
+
+        <canvas id="weatherChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="mapscript.js"></script>
+</body>
+</html>
